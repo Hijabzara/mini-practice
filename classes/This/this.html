@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Keyword</title>
+</head>
+<body>
+   <button id="btn1"> click me.! </button>
+    <script>
+        //use this  with object:
+        class Person{
+           name ;
+           age ;
+           constructor(name , age){
+            this.name =name ;
+            this.age = age ;
+           }
+           getName(){
+            this.name
+           }
+        }
+         let person1 = new Person("Aqsa" , 21);
+         console.log(person1);
+         //use this in alone fuunction:
+         function showThis(){
+            console.log(this);
+         }
+         showThis();
+         // use this with strict mode:
+         function showThisStrict(){
+            "use strict";
+            console.log(this);
+         }
+         showThisStrict();
+
+        //use this insid a method(objet k function k sath):
+        let Person2 = {
+            Name :"Aqsa",
+             greet : function () {
+                console.log(`Hello myself ,${this.Name}`);
+             }
+        };
+        Person2.greet();
+        //using this alone:
+        console.log(this);
+        //use this in event handling:o=>event: matlb button  pr clickablw ho click hony pr koi  na koi action perfom hona chayia.
+        //o=> Event Handler: button pr click krny pr jo action perfom ho rha hoga odko event handler bolyin gy
+      document.getElementById("btn1").addEventListener("click" , function(){ //document.getelement sa html ma jo id d hoi hy wo access hogi ,is sa action perfom hoga(addEventListener),(click)jo action perfom krna h,(function ki body ma jo action perfom krna wo likha hota )
+         console.log(this);
+         console.log(this.innerText); // is sa just id  action or jo msg print krwayia hy whi show hoga console ma
+         console.log("Helo");
+         this.style.backgroundColor = "green"; //applying styling
+      });
+
+
+
+        
+
+        
+
+
+
+    </script>
+</body>
+</html>
